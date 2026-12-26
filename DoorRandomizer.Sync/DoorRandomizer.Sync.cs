@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using BepInEx;
 using BepInEx.Logging;
+using BepInEx.Unity.IL2CPP;
 using Comfort.Common;
 using DoorRandomizer.Sync.Models;
 using DoorRandomizer.Sync.Patches;
@@ -12,16 +13,16 @@ using Fika.Core.Networking;
 
 namespace DoorRandomizer.Sync;
 
-[BepInPlugin("com.ozen.doorrandomizer.sync", "DoorRandomizer.Sync", "1.1.0")]
-[BepInDependency("com.fika.core", "2.4.1")]
-[BepInDependency("xyz.drakia.doorrandomizer", "1.8.0")]
-public class DoorRandomizerSync : BaseUnityPlugin
+[BepInPlugin("com.ozen.doorrandomizer.sync", "DoorRandomizer.Sync", "1.2.0")]
+[BepInDependency("com.fika.core", "3.0.0")]
+[BepInDependency("xyz.drakia.doorrandomizer", "1.9.0")]
+public class DoorRandomizerSync : BasePlugin
 {
-    internal static ManualLogSource LogSource;
+    internal static ManualLogSource _logSource;
 
-    protected void Awake()
+    public override void Load()
     {
-        LogSource = Logger;
+        _logSource = Log;
 
         FikaEventDispatcher.SubscribeEvent<FikaNetworkManagerCreatedEvent>(OnFikaNetworkManagerCreatedEvent);
 
@@ -40,7 +41,7 @@ public class DoorRandomizerSync : BaseUnityPlugin
 
     private static void HandleDoorsSyncPacket(DoorsSyncPacket packet)
     {
-        LogSource.LogInfo($"Received packet to sync {packet.NetIds.Length} doors");
+        _logSource.LogInfo($"Received packet to sync {packet.NetIds.Length} doors");
 
         var changedDoorIds = new HashSet<int>(packet.NetIds);
         foreach (var interactiveObject in Singleton<GameWorld>.Instance.WorldInteractiveObjects())

@@ -5,10 +5,9 @@ using DoorRandomizer.Sync.Models;
 using EFT;
 using EFT.Interactive;
 using Fika.Core.Main.Utils;
-using Fika.Core.Networking;
 using Fika.Core.Networking.LiteNetLib;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 
 namespace DoorRandomizer.Sync.Patches;
 
@@ -53,8 +52,8 @@ public class AwakePatch : ModulePatch
             changedDoors.Add(door.NetId);
         }
 
-        DoorRandomizerSync.LogSource.LogInfo($"Sending packet to sync {changedDoors.Count} doors");
+        DoorRandomizerSync._logSource.LogInfo($"Sending packet to sync {changedDoors.Count} doors");
         var syncPacket = new DoorsSyncPacket([.. changedDoors]);
-        Singleton<FikaServer>.Instance.SendData(ref syncPacket, DeliveryMethod.ReliableUnordered);
+        FikaGlobals.NetworkManager.SendData(ref syncPacket, DeliveryMethod.ReliableUnordered);
     }
 }
