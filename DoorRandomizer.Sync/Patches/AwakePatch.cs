@@ -22,14 +22,20 @@ public class AwakePatch : ModulePatch
     [PatchPrefix]
     protected static bool Prefix(ref Dictionary<Door, EDoorState> __state)
     {
-        if (!FikaBackendUtils.IsServer) return false;
+        if (!FikaBackendUtils.IsServer)
+        {
+            return false;
+        }
 
         // Cache initial door states
         __state = [];
         var interactiveObjects = Singleton<GameWorld>.Instance.World.WorldInteractiveObjects();
         foreach (var interactiveObject in interactiveObjects)
         {
-            if (interactiveObject is not Door door) continue;
+            if (interactiveObject is not Door door)
+            {
+                continue;
+            }
 
             __state.TryAdd(door, door.InitialDoorState);
         }
@@ -40,14 +46,20 @@ public class AwakePatch : ModulePatch
     [PatchPostfix]
     protected static void Postfix(ref Dictionary<Door, EDoorState> __state)
     {
-        if (!FikaBackendUtils.IsServer) return;
+        if (!FikaBackendUtils.IsServer)
+        {
+            return;
+        }
 
         // Compare new states with cached initial states
         // "OnEnable" changes the door's initial state so we have to cache
         var changedDoors = new List<int>();
         foreach (var (door, initialState) in __state)
         {
-            if (door.DoorState == initialState) continue;
+            if (door.DoorState == initialState)
+            {
+                continue;
+            }
 
             changedDoors.Add(door.NetId);
         }

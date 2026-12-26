@@ -46,13 +46,13 @@ public class DoorRandomizerSync : BasePlugin
         var changedDoorIds = new HashSet<int>(packet.NetIds);
         foreach (var interactiveObject in Singleton<GameWorld>.Instance.WorldInteractiveObjects())
         {
-            if (!changedDoorIds.Contains(interactiveObject.NetId)) continue;
+            if (!changedDoorIds.Contains(interactiveObject.NetId))
+            {
+                continue;
+            }
 
             // Simple door state switch so no need to receive the new door state via packet
-            interactiveObject.DoorState =
-                interactiveObject.InitialDoorState == EDoorState.Open
-                    ? EDoorState.Shut
-                    : EDoorState.Open;
+            interactiveObject.DoorState = interactiveObject.InitialDoorState == EDoorState.Open ? EDoorState.Shut : EDoorState.Open;
 
             // Trigger "OnEnable" to make sure the properties are set correctly for interaction
             interactiveObject.OnEnable();
